@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallpaper_about">The covers of your music, circling with the song.</string>
+    <style name="Moonsleeve" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#07090A</item>
+        <item name="android:statusBarColor">#00000000</item>
+        <item name="android:navigationBarColor">#00000000</item>
+        <item name="android:colorAccent">#E3EAEC</item>
+    </style>
+</resources>

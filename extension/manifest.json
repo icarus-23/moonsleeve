@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "Moonsleeve",
+  "version": "1.2.0",
+  "description": "Shows the music you play on YouTube, YouTube Music and Spotify in the Moonsleeve app on this computer.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2BTdetWbeaSDfRQmqN9uB2dXrOT7SSOB70a2Zea+/Itu2r3IzrUUAZ3VJvg7uI6smd9uiKOxC5HlkgVbI1ZGvGp3be65Ksoa05vsfz6tRA2AeaOatCg7TQNDt2jxzpifrOmdU8rQoSs6jOJvKgXbn/ZHSyN6bC/JEkkfHjGaTDj0Li7y2/+NVpz3R1OGUpQlF/hi0deu8lj9OSJpPuMCfY9aS49JZRXTDmOZHyAwO4KAzjZv7pe5ySXMoixzkoWWyGtalYr0b4XJqigZ4XK65xLxXLBtJK5iotAJ/Ud4765W+YJwpZumf8tTuC7Ed0E5ttM9GZEg1PLXWUoHIZT+HwIDAQAB",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:43880/*",
+    "https://music.youtube.com/*",
+    "https://www.youtube.com/*",
+    "https://open.spotify.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.youtube.com/*",
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "youtube.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://open.spotify.com/*"
+      ],
+      "js": [
+        "spotify.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://music.youtube.com/*",
+        "https://www.youtube.com/*",
+        "https://open.spotify.com/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

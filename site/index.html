@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moonsleeve: your music as a live wallpaper, for Mac, Windows and Android</title>
+<meta name="description" content="Play music in your browser and Moonsleeve fills your screen with its covers, lyrics and beat. Download it for your computer or Android phone and follow a short guide. Free and open source.">
+<meta name="theme-color" content="#0a0c0d">
+<meta property="og:title" content="Moonsleeve: your music as a live wallpaper">
+<meta property="og:description" content="Covers, lyrics and beat, all over your screen. Free for Mac, Windows and Android.">
+<meta property="og:type" content="website">
+<!--share-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#install">Skip to the install guide</a>
+<div class="toys" id="toys" aria-hidden="true"></div>
+
+<section class="hero" id="top">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <img id="still" src="ring.webp" alt="" hidden>
+  <header class="top">
+    <a class="brand" href="#top"><img src="icon.svg" alt="" width="40" height="40">Moonsleeve</a>
+    <nav class="lens" aria-label="Page"><a href="#install">Install</a><a href="#features">What it does</a><a href="#help">Help</a><a class="code" href="#">Code</a></nav>
+    <button class="sound lens" id="sound" type="button" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.2l10-2v11.9M9 17.5a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 0 1 5.6 0zM19 15.1a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 0 1 5.6 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><i></i><i></i><i></i><i></i><span id="soundWord">Sound off</span></button>
+  </header>
+  <div class="pitch">
+    <h1>Your music is the wallpaper.</h1>
+    <p>Play music on your computer or phone. Moonsleeve fills the screen with its covers, lyrics and beat.</p>
+    <div class="get"><a class="main" href="#install">Set it up</a><a class="film" href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>Watch the film</a></div>
+    <p class="also">Free, for Mac, Windows and Android. Setting up takes a few minutes.</p>
+  </div>
+  <div class="now lens" role="group" aria-label="Try the ring">
+    <img id="cover" alt="" width="52" height="52">
+    <p><strong id="song"></strong><span id="artist"></span></p>
+    <button id="back" type="button" aria-label="Previous song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.4 12z"/></svg></button>
+    <button id="play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+    <button id="next" type="button" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5H18v14h-2.6zM5 5l9.6 7L5 19z"/></svg></button>
+    <button id="toss" type="button" aria-pressed="false">Drop the covers</button>
+  </div>
+</section>
+
+<main>
+  <section class="pane install" id="install">
+    <header>
+      <h2>Get what you need.</h2>
+      <p>A computer needs two things: the app, and a helper that tells it which song Chrome is playing. An Android phone needs only the app.</p>
+    </header>
+    <p class="away" id="away" hidden><span>Moonsleeve runs on Mac, Windows and Android. Open this page on one of those to install it.</span><button type="button" id="send">Send me the link</button></p>
+    <div class="two">
+      <article class="card">
+        <img src="icon.svg" alt="" width="72" height="72">
+        <h3>Moonsleeve for your computer</h3>
+        <p>Choose yours.</p>
+        <div class="files" id="files">
+          <a class="file" data-file="mac"><span><b>Mac</b><small>macOS 13 or newer</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6.5 11 12 16.5 17.5 11M5 20.5h14"/></svg></a>
+          <a class="file" data-file="windows"><span><b>Windows</b><small>Windows 10 or 11</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6.5 11 12 16.5 17.5 11M5 20.5h14"/></svg></a>
+        </div>
+      </article>
+      <article class="card">
+        <svg class="puzzle" viewBox="0 0 72 72" aria-hidden="true"><rect x="1" y="1" width="70" height="70" rx="19"/><path d="M29 24.5a6 6 0 1 1 12 0V27h8.5a3 3 0 0 1 3 3v7H50a6 6 0 1 0 0 12h2.500v5a3 3 0 0 1-3 3H22.500a3 3 0 0 1-3-3V30a3 3 0 0 1 3-3H29z"/></svg>
+        <h3>Moonsleeve for Chrome</h3>
+        <p>A small helper for Google Chrome. The same file for Mac and Windows.</p>
+        <div class="files"><a class="file" id="helper" href="Moonsleeve-for-Chrome.zip" download><span><b>Chrome helper</b><small><!--zip-size--></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6.5 11 12 16.5 17.5 11M5 20.5h14"/></svg></a></div>
+      </article>
+      <article class="card phone" id="phone">
+        <svg class="puzzle" viewBox="0 0 72 72" aria-hidden="true"><rect x="1" y="1" width="70" height="70" rx="19"/><path d="M27 14h18a4.500 4.500 0 0 1 4.500 4.500v35a4.500 4.500 0 0 1-4.500 4.500H27a4.500 4.500 0 0 1-4.500-4.500v-35A4.500 4.500 0 0 1 27 14zM33 52h6"/></svg>
+        <div><h3>Moonsleeve for Android</h3>
+        <p>For your phone. It follows Spotify, YouTube Music and YouTube by itself, with no helper.</p></div>
+        <div class="files"><a class="file" data-file="android"><span><b>Android</b><small>APK file, Android 8 or newer</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6.5 11 12 16.5 17.5 11M5 20.5h14"/></svg></a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="pane guide" id="guide">
+    <header>
+      <h2>Then follow along.</h2>
+      <p>Tick each step as you go. This page remembers where you were.</p>
+      <div class="os" role="radiogroup" aria-label="Your device"><button type="button" role="radio" data-os="mac" aria-checked="true">Mac</button><button type="button" role="radio" data-os="windows" aria-checked="false" tabindex="-1">Windows</button><button type="button" role="radio" data-os="android" aria-checked="false" tabindex="-1">Android</button></div>
+      <p class="bar" role="status"><i id="meter"></i><span id="count"></span></p>
+    </header>
+
+    <div class="part">
+      <h3>Install the app</h3>
+      <ol data-for="mac">
+        <li><input type="checkbox" id="m1"><label for="m1"><span class="sr">Done: </span></label><div><b>Open the Mac download</b><p>Drag Moonsleeve into the Applications folder.</p></div></li>
+        <li><input type="checkbox" id="m2"><label for="m2"><span class="sr">Done: </span></label><div><b>Open Moonsleeve</b><p>If your Mac blocks it, go to <em>System Settings</em>, then <em>Privacy &amp; Security</em>, scroll down and press <em>Open Anyway</em>. You do this once.</p></div></li>
+        <li><input type="checkbox" id="m3"><label for="m3"><span class="sr">Done: </span></label><div><b>Press Allow when your Mac asks</b><p>Moonsleeve listens to the sound so it can move with the beat. It never records it.</p></div></li>
+      </ol>
+      <ol data-for="windows" hidden>
+        <li><input type="checkbox" id="w1"><label for="w1"><span class="sr">Done: </span></label><div><b>Open the Windows download</b><p>Moonsleeve installs and starts by itself.</p></div></li>
+        <li><input type="checkbox" id="w2"><label for="w2"><span class="sr">Done: </span></label><div><b>If a blue window appears</b><p>Press <em>More info</em>, then <em>Run anyway</em>. You do this once.</p></div></li>
+      </ol>
+      <ol data-for="android" hidden>
+        <li><input type="checkbox" id="a1"><label for="a1"><span class="sr">Done: </span></label><div><b>Download Moonsleeve on your phone</b><p>Open this page on the phone and press <em>Android</em>. If your browser says the file might be harmful, press <em>Download anyway</em>. Browsers say this about every app from outside Google Play.</p></div></li>
+        <li><input type="checkbox" id="a2"><label for="a2"><span class="sr">Done: </span></label><div><b>Open the file and press Install</b><p>If your phone says it can’t install apps from this source, press <em>Settings</em>, switch on <em>Allow from this source</em>, and go back. If nothing happens then, open the file again.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="part" data-for="android" hidden>
+      <h3>Let Moonsleeve see the song</h3>
+      <ol>
+        <li><input type="checkbox" id="a3"><label for="a3"><span class="sr">Done: </span></label><div><b>Open Moonsleeve and press Allow access</b><p>Switch Moonsleeve on, then press <em>Allow</em>. Android shares the playing song only through notification access, so its warning lists everything such an app could do. Moonsleeve uses it only for the song and its buttons, and ignores your notifications.</p></div></li>
+        <li><input type="checkbox" id="a4"><label for="a4"><span class="sr">Done: </span></label><div><b>If it says “Restricted setting”</b><p>Newer phones do this for apps from outside Google Play. Press <em>OK</em> and go back to Moonsleeve. Press <em>App info</em>, open the <em>⋮</em> menu at the top right, and choose <em>Allow restricted settings</em>. Then press <em>Allow access</em> again. If you didn’t see that message, just tick this step.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="part" data-for="mac windows" id="chromePart">
+      <h3>Add the helper to Chrome</h3>
+      <div class="side">
+        <ol id="chromeSteps">
+          <li><input type="checkbox" id="c1"><label for="c1"><span class="sr">Done: </span></label><div><b>Unpack the Chrome helper</b><p data-for="mac">Double-click <em>Moonsleeve-for-Chrome.zip</em> in your Downloads.</p><p data-for="windows" hidden>Right-click <em>Moonsleeve-for-Chrome.zip</em> in your Downloads and choose <em>Extract All</em>.</p><p>You get a folder called <em>Moonsleeve for Chrome</em>. Keep it: Chrome uses it every day.</p></div></li>
+          <li><input type="checkbox" id="c2"><label for="c2"><span class="sr">Done: </span></label><div><b>Open Chrome’s extensions page</b><p>Copy this address, paste it into Chrome’s address bar and press Enter.</p><button type="button" class="copy" id="copy"><code>chrome://extensions</code><span>Copy</span></button></div></li>
+          <li><input type="checkbox" id="c3"><label for="c3"><span class="sr">Done: </span></label><div><b>Switch on Developer mode</b><p>The switch is at the top right of that page.</p></div></li>
+          <li><input type="checkbox" id="c4"><label for="c4"><span class="sr">Done: </span></label><div><b>Press Load unpacked</b><p>It appears at the top left. Choose the <em>Moonsleeve for Chrome</em> folder. Moonsleeve’s card appears, and you’re done here.</p></div></li>
+        </ol>
+        <figure class="browser" id="browser" data-at="c2" aria-hidden="true">
+          <div class="tabline"><i></i><i></i><i></i><span>Extensions</span></div>
+          <div class="address"><span>chrome://extensions</span></div>
+          <div class="page">
+            <div class="head"><b>Extensions</b><span class="dev">Developer mode<i></i></span></div>
+            <div class="tools"><span class="load">Load unpacked</span><span>Pack extension</span><span>Update</span></div>
+            <div class="ext"><img src="icon.svg" alt="" width="40" height="40"><div><b>Moonsleeve</b><p>Shows the music you play in the Moonsleeve app on this computer.</p></div><i class="on"></i></div>
+          </div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Play something</h3>
+      <ol data-for="android" hidden>
+        <li><input type="checkbox" id="a5"><label for="a5"><span class="sr">Done: </span></label><div><b>Play a song</b><p>Use Spotify, YouTube Music or YouTube, then open Moonsleeve. The song is already there.</p></div></li>
+        <li><input type="checkbox" id="a6"><label for="a6"><span class="sr">Done: </span></label><div><b>Set it as your wallpaper</b><p>In Moonsleeve, press <em>Menu</em>, then <em>Set as wallpaper</em>. Many phones let you use it on the lock screen too.</p></div></li>
+        <li><input type="checkbox" id="a7"><label for="a7"><span class="sr">Done: </span></label><div><b>Switch on Beat, if you like</b><p>It’s in the same menu. Android asks if Moonsleeve may record audio. Moonsleeve only measures how loud the music is. It keeps nothing and doesn’t use the microphone.</p></div></li>
+      </ol>
+      <ol data-for="mac windows">
+        <li><input type="checkbox" id="p1"><label for="p1"><span class="sr">Done: </span></label><div><b>Open Moonsleeve and leave it open</b><p>It waits for your music.</p></div></li>
+        <li><input type="checkbox" id="p2"><label for="p2"><span class="sr">Done: </span></label><div><b>Play any music in Chrome</b><p>Moonsleeve shows it within a few seconds. If the music page was already open, reload it once.</p><p class="sites"><a href="https://music.youtube.com/" target="_blank" rel="noopener">YouTube Music</a><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/" target="_blank" rel="noopener">Spotify</a></p></div></li>
+      </ol>
+      <p class="done" id="done" hidden>That’s everything. <span data-for="mac windows">Press <em>Wallpaper</em> in Moonsleeve to put it behind your desktop icons.</span><span data-for="android" hidden>Enjoy your music.</span></p>
+    </div>
+  </section>
+
+  <section class="pane help" id="help">
+    <h2>Not moving yet?</h2>
+    <div>
+      <details data-for="mac windows"><summary>Moonsleeve says “Add Moonsleeve to Chrome”</summary><p>The helper isn’t running. On Chrome’s extensions page, check that Moonsleeve’s card is there and its switch is on. If you moved or deleted the <em>Moonsleeve for Chrome</em> folder, unpack it again and press <em>Load unpacked</em> once more.</p></details>
+      <details><summary>Moonsleeve says “That isn’t music”</summary><p>Moonsleeve follows songs, music videos, mixes and playlists. It skips videos that YouTube doesn’t list as music. If a song gets skipped, play it on YouTube Music.</p></details>
+      <details data-for="mac windows"><summary>Music is playing, but nothing happens</summary><p>Reload the music page once. Then press the Moonsleeve icon in Chrome’s toolbar, under the puzzle piece. It tells you whether it has found the app.</p></details>
+      <details data-for="mac windows"><summary>The picture doesn’t follow the beat</summary><p data-for="mac">Open <em>System Settings</em>, then <em>Privacy &amp; Security</em>, then <em>Screen &amp; System Audio Recording</em>, and switch Moonsleeve on. Then open Moonsleeve again.</p><p data-for="windows" hidden>In Moonsleeve, check that <em>Beat</em> is on in the menu at the left.</p></details>
+      <details data-for="android" hidden><summary>Music is playing, but nothing happens</summary><p>Open Moonsleeve once: it connects again by itself. If it asks for access, press <em>Allow access</em>. Some phones close apps to save power. If the wallpaper stops following your music, open the phone’s settings for Moonsleeve and set its battery use to <em>Unrestricted</em>.</p></details>
+      <details data-for="android" hidden><summary>The ring shows only a few covers</summary><p>Moonsleeve shows the next songs when your music app shares them. The other places fill up with songs you’ve played.</p></details>
+      <details data-for="android" hidden><summary>The picture doesn’t follow the beat</summary><p>Switch on <em>Beat</em> in Moonsleeve’s menu. A few phones don’t let any app measure their sound. The ring still moves there, just not to the beat.</p></details>
+      <details data-for="android" hidden><summary>My phone won’t install it</summary><p>Moonsleeve needs Android 8 or newer. If Google Play Protect stops it, open <em>More details</em> and press <em>Install anyway</em>. In some countries Google asks for extra steps or a waiting time before you can install apps from outside its store.</p></details>
+      <details data-for="mac windows"><summary>I don’t use Chrome</summary><p>Brave and Edge are built on the same base as Chrome, so the helper should work there too: use <em>brave://extensions</em> or <em>edge://extensions</em>. It doesn’t work in Firefox or Safari.</p><p>With the Spotify app you don’t need the helper: play a song there and Moonsleeve finds it by itself. A free account is fine. You can also paste a YouTube Music album link into Moonsleeve and it plays the album itself.</p></details>
+    </div>
+  </section>
+
+  <section class="pane cinema" id="film"><video controls playsinline preload="none" poster="film.jpg" width="1280" height="720" aria-label="A 28 second film about Moonsleeve"><source src="film.mp4" type="video/mp4"></video></section>
+
+  <div class="pair" id="features">
+    <section class="pane words">
+      <h2>Every word, right on time.</h2>
+      <p>Lyrics light up as they’re sung, and the word of the moment stands large in the middle of your screen.</p>
+      <div class="verse" aria-hidden="true"><p id="drawn"></p><ol id="verse"></ol></div>
+    </section>
+    <section class="pane desk">
+      <h2>It lives behind your icons.</h2>
+      <p>Press Wallpaper and your files or apps stay on top. On a computer the lock screen shows the song as a still picture. On many Android phones it moves there too.</p>
+      <div class="screen" role="img" aria-label="Moonsleeve running behind the icons on a computer desktop">
+        <img src="ring.webp" alt="" loading="lazy" width="1600" height="1000">
+        <ul id="icons" aria-hidden="true"><li><i class="folder"></i>Photos</li><li><i class="folder"></i>Homework</li><li><i class="folder"></i>Trips</li></ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="pane private" id="private">
+    <h2>It doesn’t know who you are.</h2>
+    <div>
+      <p>Moonsleeve has no accounts, no ads and no tracking. The Chrome helper reads only the song on YouTube and Spotify pages, and gives it only to Moonsleeve on your own computer. On Android, Moonsleeve asks the phone which song is playing and ignores your notifications. To find lyrics, Moonsleeve sends the song’s name to a free lyrics service, and you can switch that off.</p>
+      <p class="links"><a href="privacy.html">Read the privacy page</a><a class="code" href="#">See the code</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Moonsleeve is free software under the GPL-3.0 licence. It is not made by or connected with Spotify, YouTube or Google. The songs, artists and covers on this page are invented.</p>
+</footer>
+<script type="module" src="page.js"></script>
+</body>
+</html>

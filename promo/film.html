@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="cover"><head><meta charset="utf-8"><title>Moonsleeve promo</title>
+<script>
+// The film has its own clock: nothing moves until the next frame is asked for, so every frame comes out exactly.
+window.realFrame = requestAnimationFrame.bind(window); window.filmTime = 0; let queue = [], id = 0;
+performance.now = () => window.filmTime; window.requestAnimationFrame = (f) => { queue.push([++id, f]); return id; }; window.cancelAnimationFrame = (n) => { queue = queue.filter((q) => q[0] !== n); };
+window.runFrames = () => { const q = queue; queue = []; for (const [, f] of q) f(window.filmTime); };
+Object.defineProperty(window, 'devicePixelRatio', { value: 2 });
+</script>
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="film.css"></head>
+<body>
+<div id="ground"></div>
+<div id="stand"><i></i><b></b></div>
+<div id="screen"><div id="dull"></div><canvas id="stage"></canvas>
+  <div id="over"><ul id="files"><li><i class="folder"></i>Photos</li><li><i class="folder"></i>Homework</li><li><i class="folder"></i>Trips</li><li><i class="folder"></i>Music</li></ul>
+  <div id="app"><img src="icon.svg" alt=""><span>Moonsleeve</span></div></div>
+</div>
+<div class="word" id="word"></div>
+<div id="heads"></div>
+<div id="lyricBox" class="glass"></div><div id="lyric"></div>
+<div id="cardBox"><div class="now-card glass" id="card">
+  <div class="song"><img id="cover" alt=""><div><strong id="nowTitle"></strong><span id="nowBy"></span></div></div>
+  <div class="bar-line"><canvas id="ticks"></canvas><span id="time"></span></div>
+  <div class="controls"><button type="button"><svg viewBox="0 0 24 24"><path d="M6 5h2.6v14H6zM19 5v14L9.4 12z"/></svg></button><div class="prism"><button id="toggle" type="button"><svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button></div><button id="next" type="button"><svg viewBox="0 0 24 24"><path d="M15.4 5H18v14h-2.6zM5 5l9.6 7L5 19z"/></svg></button></div>
+</div></div>
+<div id="endBox" class="glass"></div>
+<div id="end"><img id="mark" src="icon.svg" alt=""><h1 id="name"></h1><p id="line">Free for Mac, Windows and Android</p><b id="pill">Coming soon</b></div>
+<svg id="cursor" viewBox="0 0 32 40"><path d="M3 2v29.5l7.6-7 4.9 11.6 5.6-2.4-4.9-11.3h10.4z" fill="#17151b" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg>
+<script type="module" src="film.js"></script></body></html>

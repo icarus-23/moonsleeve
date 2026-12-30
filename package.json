@@ -1,0 +1,30 @@
+{
+  "name": "moonsleeve",
+  "productName": "Moonsleeve",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "description": "Turns the music you are playing into a moving full-screen picture.",
+  "author": "The Moonsleeve authors",
+  "main": "main/main.js",
+  "scripts": {
+    "bundle": "node tools/bundle.mjs",
+    "start": "npm run bundle && electron .",
+    "test": "node --test",
+    "site": "node tools/site.mjs",
+    "dist:mac": "npm run bundle && electron-builder --config builder.config.cjs --mac dmg --universal",
+    "dist:win": "npm run bundle && electron-builder --config builder.config.cjs --win nsis --x64",
+    "dist:store": "npm run bundle && electron-builder --config builder.config.cjs --win appx --x64",
+    "mine": "MOONSLEEVE_NEXT_SONGS=1 npm run bundle && MOONSLEEVE_NEXT_SONGS=1 electron-builder --config builder.config.cjs --mac dir --arm64"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/figtree": "^6.0.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "license": "GPL-3.0-or-later",
+  "private": true
+}
