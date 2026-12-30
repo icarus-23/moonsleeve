@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Moonsleeve</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-theme="dark" data-mode="start">
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="floor" aria-hidden="true"></div>
+<div class="drag"></div>
+
+<header class="bar hides">
+  <div class="brand glass"><strong>Moonsleeve</strong><span id="status" role="status"></span></div>
+  <button id="more" class="glass" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" class="glass rail" aria-label="View">
+    <button id="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg><span>Background</span></button>
+    <button id="react" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6.5v11M12 3.5v17M16 7.5v9M20 10v4"/></svg><span>Beat</span></button>
+    <button id="words" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 11h11M4 16h16M4 21h7"/></svg><span>Lyrics</span></button>
+    <button id="sketch" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5 8.6 5.5l5.1 13M5.3 14h6.6"/><circle cx="17.6" cy="15.4" r="3.1"/><path d="M20.7 12.2v6.3"/></svg><span>Sung words</span></button>
+    <button id="shelf" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M9.5 4v16M14 4.6l5 14.8"/></svg><span>Library</span></button>
+    <!--next-songs-->
+    <button id="nextSongs" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 11h12M4 16h7M16 13.5v7l5.2-3.5z"/></svg><span>Show next songs</span></button>
+    <!--/next-songs-->
+    <button id="wall" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2.4"/><path d="M8.5 20h7M12 16.5V20"/></svg><span>Wallpaper</span></button>
+    <button id="lock" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>Lock screen</span></button>
+    <button id="change" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14.5M15 4.5 18.5 8 15 11.5M20 16H5.5M9 12.5 5.5 16 9 19.5"/></svg><span>Change music</span></button>
+    <button id="full" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
+  </nav>
+</header>
+
+<section class="title" aria-live="polite">
+  <p class="count" id="count"></p>
+  <h1 id="title"></h1>
+  <p class="by" id="by"></p>
+  <div class="pick" id="pick">
+    <button type="button" class="solid ink-button" data-source="browser">Connect Chrome</button>
+    <button type="button" class="solid spotify" data-source="spotify">Connect Spotify</button>
+    <button type="button" class="solid youtube" data-source="youtube">Connect a YouTube album</button>
+    <button type="button" class="plain" id="shelfStart">Open my library</button>
+  </div>
+  <form class="link" id="link" hidden>
+    <label for="url">Paste a music album link from YouTube or YouTube Music</label>
+    <div><input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://music.youtube.com/playlist?list=OLAK5uy_…"><button type="submit" class="solid youtube" id="connectAlbum">Connect</button></div>
+    <p class="wrong" id="wrong" role="alert"></p>
+    <div class="row"><button type="button" class="plain" id="back">Back</button></div>
+  </form>
+  <div class="pick" id="step" hidden>
+    <button type="button" class="solid" id="stepMain"></button>
+    <button type="button" class="plain" id="stepBack">Use something else</button>
+  </div>
+</section>
+
+<div class="word" id="word" aria-hidden="true"></div>
+
+<aside class="panel" aria-label="Playing now">
+  <div class="now-card glass">
+    <div class="tube" id="tube" hidden></div>
+    <div class="song"><img id="cover" alt=""><div><strong id="nowTitle"></strong><span id="nowBy"></span></div></div>
+    <div class="bar-line"><canvas id="ticks" tabindex="0" role="slider" aria-label="Song position" aria-valuemin="0"></canvas><span id="time"></span></div>
+    <div class="controls" id="controls">
+      <button id="previous" type="button" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5h2.6v14H6zM19 5v14L9.4 12z"/></svg></button>
+      <div class="prism" id="prism"><button id="toggle" type="button" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="toggleIcon" d=""/></svg></button></div>
+      <button id="next" type="button" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M15.4 5H18v14h-2.6zM5 5l9.6 7L5 19z"/></svg></button>
+    </div>
+    <div class="volume" id="volume">
+      <button id="quieter" type="button" aria-label="Quieter"><svg viewBox="0 0 24 24"><path d="M5 10.7h14v2.6H5z"/></svg></button>
+      <div class="level" id="level" tabindex="0" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <output id="loud"></output>
+      <button id="louder" type="button" aria-label="Louder"><svg viewBox="0 0 24 24"><path d="M10.7 5h2.6v5.7H19v2.6h-5.7V19h-2.6v-5.7H5v-2.6h5.7z"/></svg></button>
+    </div>
+  </div>
+  <section class="lyrics glass" id="lyrics" aria-label="Lyrics"></section>
+  <button type="button" class="solid go" id="go"></button>
+</aside>
+
+<div class="opened glass" id="opened" hidden>
+  <p><strong id="openTitle"></strong><span id="openBy"></span></p>
+  <button type="button" class="solid" id="openPlay">Play this song</button>
+  <button type="button" class="plain" id="openClose">Close</button>
+</div>
+<dialog id="library" class="wide glass" aria-labelledby="libraryTitle">
+  <div class="top"><h2 id="libraryTitle">Library</h2><button type="button" class="plain" id="libraryClose">Close</button></div>
+  <form id="libraryForm"><input id="albumLink" autofocus aria-label="Album link" autocomplete="off" spellcheck="false" placeholder="Paste a Spotify or YouTube Music album link"><button type="submit" class="solid">Save album</button></form>
+  <p id="librarySay" role="status"></p>
+  <button type="button" class="plain" id="saveCurrent" hidden>Save the album playing now</button>
+  <ul id="albums"></ul>
+</dialog>
+<dialog id="extension" class="glass" aria-labelledby="extensionTitle">
+  <h2 id="extensionTitle">Add Moonsleeve to Chrome</h2>
+  <p>Then Moonsleeve follows the music you play in Chrome, on YouTube, YouTube Music or Spotify’s website. You do this once.</p>
+  <ol>
+    <li><span>Save the extension to your Downloads folder.</span><button type="button" id="saveExtension">Save folder</button></li>
+    <li><span>Open Chrome’s extensions page and switch on <b>Developer mode</b> at the top right.<code>chrome://extensions</code></span><button type="button" id="openExtensions">Open page</button></li>
+    <li><span>Press <b>Load unpacked</b> at the top left, then choose the folder <b>Moonsleeve for Chrome</b> in your Downloads.</span></li>
+  </ol>
+  <p id="extensionSay" role="status"></p>
+  <button type="button" class="plain" id="extensionClose">Close</button>
+</dialog>
+<!--next-songs-->
+<dialog id="account" class="glass" aria-labelledby="accountTitle">
+  <h2 id="accountTitle">Show your next songs</h2>
+  <p>Spotify shares your queue only with an app linked to your own account. You do this once. The account that makes the app needs Spotify Premium.</p>
+  <ol>
+    <li><span>Sign in to Spotify’s developer page and create an app with any name. Tick <b>Web API</b>.</span><button type="button" id="dashboard">Open page</button></li>
+    <li><span>Add this as the Redirect URI:<code id="redirect"></code></span><button type="button" id="copyRedirect">Copy</button></li>
+    <li><span>Copy the app’s <b>Client ID</b> and paste it here.</span></li>
+  </ol>
+  <form id="accountForm"><input id="clientId" aria-label="Client ID" autocomplete="off" spellcheck="false" placeholder="Client ID"><button type="submit" class="solid spotify">Link account</button></form>
+  <p id="accountSay" role="status"></p>
+  <button type="button" class="plain" id="accountClose">Not now</button>
+</dialog>
+<!--/next-songs-->
+<div class="tag" id="tag" aria-hidden="true"></div>
+<div class="note glass" id="note" role="status" hidden><p></p><button type="button" id="noteAction" hidden></button><button type="button" id="noteClose">Dismiss</button></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
