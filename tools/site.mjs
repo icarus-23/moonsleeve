@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), a
 const links = JSON.parse(await readFile(at('site/links.json'), 'utf8'));
 if (links.repo && !/^[\w.-]+\/[\w.-]+$/.test(links.repo)) throw new Error('In site/links.json, "repo" must look like name/moonsleeve');
 await rm(out, { recursive: true, force: true }); await mkdir(path.join(out, 'fonts'), { recursive: true });
-// The Android app comes with the page: the newest build if there is one, else the copy kept in site/.
+// The Android app comes with the page: the newest build if there is one, else the signed copy kept in site/.
 let apk = null; for (const f of ['release/Moonsleeve-android.apk', 'site/Moonsleeve-android.apk']) if (!apk && (apk = await stat(at(f)).catch(() => null))) await cp(at(f), path.join(out, 'Moonsleeve-android.apk'));
 await build({ define: { __APK__: JSON.stringify(apk ? `${Math.ceil(apk.size / 1024)} KB` : '') }, entryPoints: [at('site/page.js')], outdir: out, splitting: true, bundle: true, format: 'esm', target: ['chrome110', 'safari16', 'firefox115'], minify: true, logLevel: 'warning' });
 

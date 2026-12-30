@@ -9,7 +9,7 @@ const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduc
 /* ---------- The two downloads ---------- */
 const agent = navigator.userAgent, touch = navigator.maxTouchPoints > 1;
 const device = /android/i.test(agent) ? 'android' : /iphone|ipad/i.test(agent) || (/macintosh/i.test(agent) && touch) ? 'phone' : /windows/i.test(agent) ? 'windows' : /macintosh/i.test(agent) ? 'mac' : 'other';
-const file = (name) => (links.repo ? `https://github.com/${links.repo}/releases/latest/download/${name}` : ''), get = { mac: file('Moonsleeve-mac.dmg'), windows: links.store || file('Moonsleeve-windows.exe'), android: links.play || file('Moonsleeve-android.apk') || (__APK__ ? 'Moonsleeve-android.apk' : '') }; // the Android file is small enough to come with the page
+const file = (name) => (links.repo ? `https://github.com/${links.repo}/releases/latest/download/${name}` : ''), get = { mac: file('Moonsleeve-mac.dmg'), windows: links.store || file('Moonsleeve-windows.exe'), android: links.play || (__APK__ ? 'Moonsleeve-android.apk' : '') }; // the Android file is small enough to come with the page
 for (const a of document.querySelectorAll('[data-file]')) {
   const kind = a.dataset.file; if (get[kind]) a.href = get[kind]; else { a.setAttribute('aria-disabled', true); a.querySelector('small').textContent = 'Coming soon'; }
   if (kind === 'windows' && links.store) a.querySelector('small').textContent = 'From the Microsoft Store'; a.classList.toggle('yours', kind === device);

@@ -32,21 +32,18 @@ At this point the Mac and Windows buttons say **Coming soon**. That is correct.
 
 With their own domain, the owner adds it in Vercel under **Settings → Domains**. Then put it in `site/links.json` as `home`, for example `https://example.com`.
 
-## 4. The Mac, Windows and Android downloads
-1. 🙋 The owner adds two secrets on GitHub, under **Settings → Secrets and variables → Actions**. They come from the owner's private signing key folder, which is not in this project on purpose:
-   - `MOONSLEEVE_ANDROID_KEY_FILE`: the text that `base64 -i moonsleeve.jks` gives
-   - `MOONSLEEVE_ANDROID_KEY_PASSWORD`: the password in `key.properties`
+## 4. The Mac and Windows downloads
+No secrets are needed. The Android app is already signed and comes with the project, in `site/Moonsleeve-android.apk`. Its signing key stays on the owner's computer. Claude: never ask for it.
 
-   Claude: don't open, print or copy these files. Let the owner do this part. Without the secrets, the release stops at the Android step.
-2. 🙋 Push a version tag:
+1. 🙋 Push a version tag:
    ```bash
    git tag v1.0.0
    git push origin v1.0.0
    ```
-   The **Release** workflow builds and opens the Mac and Windows apps, builds the Android app, and prepares a **draft** release.
-3. Look at the two pictures the workflow took. Try the Windows installer on a real PC first: it has never been tried on one.
-4. 🙋 Publish the draft.
-5. **Only now** put the repository in `site/links.json`, as `"repo": "owner/moonsleeve"`. Commit and push. Vercel updates the page, and all the download buttons work.
+   The **Release** workflow builds and opens the Mac and Windows apps, adds the Android app, and prepares a **draft** release.
+2. Look at the two pictures the workflow took. Try the Windows installer on a real PC before going further.
+3. 🙋 Publish the draft.
+4. **Only now** put the repository in `site/links.json`, as `"repo": "owner/moonsleeve"`. Commit and push. Vercel updates the page, and all the download buttons work.
 
 ## If something goes wrong
 - **Vercel can't build:** the Node.js version under **Settings → General** must be 24.x, and the root directory must be empty.
